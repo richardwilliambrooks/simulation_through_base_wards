@@ -1,0 +1,46 @@
+{
+    "sql_config": {
+        "sql_server": "TEDREADER",
+        "sql_db": "NUH"
+    },
+    "event_log_data":{
+        "from_csv": true,
+        "ev_export_parent_dir": "secret/input",
+        "ev_fp": "raw_pathway_data_export_21Sep2025-064808.csv",
+        "meta_fp": "metadata_export_21Sep2025-064808.csv",
+        "evlog_params": {
+            "server": "TEDREADER",
+            "database": "NUH",
+            "query_start_date": "01/JUL/2024",
+            "query_end_date": "31/DEC/2024",
+            "pipeline_scope": ["events", "metadata"],
+            "specialty_filter":["320"],
+            "event_scope": ["ed_location","inpatient_location"],
+            "export": ["export_combined_pathway_data", "export_metadata"],
+            "debug": true,
+            "pid": "keep"
+        }
+    },
+    "ssu_data":{
+        "from_csv": false,
+        "save_to_csv" : true,
+        "export_parent_dir": "secret/input",
+        "export_fp": "site_service_unit_extract.csv",
+        "sql_fp": "python/data_extract/site_service_unit.sql",
+        "index_col": "SSU_MAIN_CODE"
+    },
+    "grouping_data":{
+        "from_csv": true,
+        "parent_dir": "python/data_extract",
+        "fp": "ward_groupings.csv"
+    },
+    "ward_rename" : {
+    		    "WB3F": "WB3",
+    		    "WB3M": "WB3",
+		    "OPAU": "GAU",
+		    "SD57": "GAU"
+    },
+    "data_definitions": {
+        "base": "static/data_definition.json"
+    }
+}

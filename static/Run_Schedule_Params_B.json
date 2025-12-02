@@ -1,0 +1,40 @@
+{
+  "_comment" : "batch runs inclusion of tepid warm start and sampling los, path and arrival times",
+	
+  "parameters": {
+    "sim_runs": 5,
+    "sim_los_basis": "H",
+    "output_file": "fixed_schedule_set_B_runs",
+    "output_every_iteration": "Y",
+    "warm_start": "Y",
+    "start_date": "2024-03-31",
+    "end_date": "2024-04-15",
+    "sample_pathway" : "Y",
+    "sample_los" : "Y",
+    "sample_arrival" : "Y",
+    "schedule_input_path" : "sample/input/"
+  },
+  "entities": {
+    "EL": {
+      "priority": 1
+    },
+    "NEL": {
+      "priority": 0
+    }
+  },
+  "wards": {
+    "jurgens_ward": {
+      "capacity": 4
+    },
+    "marcos_ward": {
+      "capacity": 8
+    },
+    "rich_ward": {
+      "capacity": 8
+    }
+  },
+  "schedules": {
+    "A": "Run_sample_schedule_A",
+    "B": "Run_sample_schedule_B"
+  }
+}

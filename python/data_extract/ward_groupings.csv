@@ -1,0 +1,17 @@
+﻿ward,ward_group
+MORR,Base
+PAPP,Base
+PAT1,Base
+PATD,Base
+CHDU,CritCare
+CICU,CritCare
+ED,ED
+AMRA,Assesment
+WB3,Assesment
+GAU,Assesment
+AICU,Acute
+ACU,Acute
+CSSU,CSSU
+CDCU,CDCU
+REDL,DL
+EMDL,DL

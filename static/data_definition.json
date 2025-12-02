@@ -1,0 +1,8 @@
+{
+ "output_filename_append" : "_p",
+	"include_patients_in_hospital" : true,
+	"short_state_filter_conditions" : {
+			"act_types": ["location_move", "msft_status_change", "home_today_change"],
+			"time_mins": 10
+    }
+}

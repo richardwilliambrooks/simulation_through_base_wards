@@ -1,0 +1,55 @@
+{
+  "_comment" : "batch runs from schedule with from cardiology",
+	
+  "parameters": {
+    "sim_runs": 2,
+    "sim_los_basis": "H",
+    "output_file": "fixed_schedule_set_cardio_runs",
+    "output_every_iteration": "Y",
+    "warm_start": "N",
+    "sample_pathway" : "N",
+    "sample_los" : "Y",
+    "sample_arrival" : "N",
+    "schedule_input_path" : "sample/input/"
+  },
+  "entities": {
+    "EL": {
+      "priority": 1
+    },
+    "NEL": {
+      "priority": 0
+    }
+  },
+  "wards": {
+    "ED": {
+      "capacity": 10000
+    },
+    "Assesment": {
+      "capacity": 20
+    },
+    "Base": {
+      "capacity": 54
+    },
+    "Acute": {
+      "capacity": 10000
+    },
+    "CritCare": {
+      "capacity": 10000
+    },
+    "CSSU": {
+      "capacity": 10000
+    },
+    "CDCU": {
+      "capacity": 10000
+    },
+     "DL": {
+      "capacity": 10000
+    },
+      "z.OTHER": {
+      "capacity": 10000
+    }
+  },
+  "schedules": {
+    "A": "Run_sample_schedule_Cardio"
+  }
+}
