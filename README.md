@@ -1,18 +1,18 @@
-# Discrete Event Simulation Through Base Wards
+# Discrete Event Simulation Through Base Wards (WIP Doccumenation)
 
 Project Reference : **TBA**
 
 Last Updated : **22-AUG-24**
 
 Author: 
-* Richard W Brooks : **richard.brooks4@nhs.net**
+* Richard W Brooks : **riccardobrooks@gmail.com**
 
 Key Stakeholders : 
 
 ## Overview
 This repo contains a set of scripts that provide a framework of classes and a set of example scripts which can be used to create basic Simpy simulations.
 
-This is an exploratory expansion of **AAF-012 Discrete Event Simulation Framework**, the initial code was taken at [v1_3](https://infogitlab.hissdom/nuh/information-insight/activity-access/discrete-event-simulation-framework/-/tags/v1.3)
+This is an exploratory expansion of **AAF-012 Discrete Event Simulation Framework v1.3**
 
 
 
@@ -78,65 +78,13 @@ pip install -r requirements_python_3_12.txt
 pip install .
 ```
 
-12. Download or clone the [Discharge Lounge Utilisation Project](https://infogitlab.hissdom/nuh/information-insight/activity-access/discharge-lounge-utilisation)
-
 
 
 ## Contents
 
 The repo contains a set of scripts defining classes, and also a set of example scripts that use these classes in different ways.
 
-### Class scripts
-
-- Patient.py
-
-- entity_generator.py
-
-- ward_resource.py
-
-- result_set.py
-
-### Example scripts:
-
-- example_1.py
-
-- example_2_multiple_pathways.py
-
-- example_3_patient_prioritisation.py
-
-- *example_4* run_patient_prioritisation.py
-
-- *example_5* run_patient_schedule.py
-    - which calls support functions from sim_model_schedule_reader.py 
-
-### Example_1.py
-
-Below is a diagram which plots the steps that a Patient entity object goes through in the example_1.py script.  This diagram is specific to example 1, but examples 2 and 3 also follow the same basic structure.
-
-![example_1 diagram](images/example 1 entity focussed DETAILED.png)
-
-The average patient arrival rate and length of stay are defined. These are sampled from a poisson distribution.  
-
-### Example_2.py
-
-This has patients that pass through more than one ward. These are set up as different resources. Note that when a patient exceeds their length of stay on ward and there is not space on the next ward in the path, they are discharged and have to wait for a bed on the next ward before being admitted. *There is no logic to hold the patient in the ward before a bed is available*.
-
-### Example_3.py
-
-This has patients that can be of different **entity types** either EL or NEL. The NEL patient arrival is managed by a separate process to EL patients, and they are defined to have greater priority.
-
-- The average arrival rate is associated with the **entity types**
-- The average length of stay is associated with the ward.
-- The pathways and associated probabilities of patient passing through each are defined.
-
-
-### *Example 4* - run_patient_prioritisation.py
-
-This has the same functionality as the previous example but the configuration is specified as a dictionary that is read in from a JSON **configuration file**.
-
-It also has the ability to batch run the simulation by specifying a list of configuration files and writing the outputs to a csv file.
-
-### *Example 5* - run_patient_schedule.py
+### Overview
 
 This simulates based on a **schedule** defined set of arrivals, patient types, ward paths and ward length of stay.
 
@@ -210,18 +158,6 @@ The outputs from the simulation are in an event log format:
     - request_bed : when a patient arrives (and requests a bed) 
     - start_bed : when they are admitted to the bed
     - end_bed : when they are discharged from the bed
-
-### Potential Further Developments
-
-The following are 
-- Addition of post processing to extract occupancy and arrival metrics (which could be a follow on tool-box including graphing and reporting)
-- Extraction of schedule inputs from event log (*basis of code exists in HCOP LoS repository*)
-- Configuration error checking - ensure alignment of keys in sim configuration file
-- Configurable logging to file *as opposed to commenting in/out print statements*
-- Patients leaving or moving to another ward when a not free on the next stage of their path *concept of waiting list*
-- Dynamic decision making - changing of paths and/or admissions based on conditions and/or time of day - e.g. holding discharges out of hours, moving patients to over-spill wards or refusing elective patients when occupancy is high.
-- Linking patient information to resources - who is in what bed on each ward
-- Adapting the architecture of the simulation to pass functions for different options - e.g. different options for length of stay sampling - actuals or distribution, different decision making.
 
 
 
